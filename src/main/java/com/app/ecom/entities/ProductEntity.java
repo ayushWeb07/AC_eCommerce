@@ -18,13 +18,13 @@ public class ProductEntity extends BaseEntity {
     @Column(name = "name", length = 255, nullable = false)
     private String name;
 
-    @Column(name = "desc", length = 3000, nullable = false, columnDefinition = "TEXT")
-    private String desc;
+    @Column(name = "description", length = 3000, nullable = false, columnDefinition = "TEXT")
+    private String description;
 
     @Column(name = "price", nullable = false, precision = 6, scale = 2)
     private BigDecimal price;
 
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "category_id")
+    @JoinColumn(name = "category_id", nullable = false)
     private CategoryEntity category;
 }

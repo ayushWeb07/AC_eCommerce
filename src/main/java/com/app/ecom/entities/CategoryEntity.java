@@ -19,8 +19,8 @@ public class CategoryEntity extends BaseEntity{
     @Column(name = "name", length = 255, nullable = false)
     private String name;
 
-    @Column(name = "desc", length = 3000, nullable = false, columnDefinition = "TEXT")
-    private String desc;
+    @Column(name = "description", length = 3000, nullable = false, columnDefinition = "TEXT")
+    private String description;
 
     @OneToMany(mappedBy = "category", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ProductEntity> products= new ArrayList<>();
