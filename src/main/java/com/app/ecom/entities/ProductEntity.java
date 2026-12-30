@@ -1,0 +1,30 @@
+package com.app.ecom.entities;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
+
+import java.math.BigDecimal;
+
+@Entity
+@Table(name = "products")
+@AllArgsConstructor
+@RequiredArgsConstructor
+@Getter
+@Setter
+public class ProductEntity extends BaseEntity {
+    @Column(name = "name", length = 255, nullable = false)
+    private String name;
+
+    @Column(name = "desc", length = 3000, nullable = false, columnDefinition = "TEXT")
+    private String desc;
+
+    @Column(name = "price", nullable = false, precision = 6, scale = 2)
+    private BigDecimal price;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "category_id")
+    private CategoryEntity category;
+}
