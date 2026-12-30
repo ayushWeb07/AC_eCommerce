@@ -1,0 +1,70 @@
+package com.app.ecom.services.categories.impl;
+
+import com.app.ecom.dtos.categories.CategoryRequestDto;
+import com.app.ecom.dtos.categories.CategoryResponseDto;
+import com.app.ecom.entities.CategoryEntity;
+import com.app.ecom.exceptions.ResourceNotFoundException;
+import com.app.ecom.mappers.CategoryMapper;
+import com.app.ecom.repositories.CategoryRepository;
+import com.app.ecom.services.categories.ICategoryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+@RequiredArgsConstructor
+public class CategoryServiceImpl implements ICategoryService {
+    private final CategoryRepository categoryRepository;
+    private final CategoryMapper categoryMapper;
+
+    @Override
+    public List<CategoryResponseDto> findAllCategories() {
+        List<CategoryEntity> categoryEntities = this.categoryRepository.findAll();
+
+        return categoryEntities
+                .stream()
+                .map(this.categoryMapper::toResponseDto)
+                .toList();
+    }
+
+    @Override
+    public CategoryResponseDto findCategoryById(String categoryId) {
+        CategoryEntity categoryEntity= this.categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", categoryId)));
+
+        return this.categoryMapper.toResponseDto(categoryEntity);
+    }
+
+    @Override
+    public void createCategory(CategoryRequestDto categoryRequestDto) {
+        CategoryEntity newCategoryEntity= this.categoryMapper.toEntity(categoryRequestDto);
+        this.categoryRepository.save(newCategoryEntity);
+    }
+
+    @Override
+    public void updateCategory(String categoryId, CategoryRequestDto categoryRequestDto) {
+        // check if category even exists by such id
+        CategoryEntity existingCategoryEntity= this.categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", categoryId)));
+
+        if (categoryRequestDto.name() != null) {
+            existingCategoryEntity.setName(categoryRequestDto.name());
+        }
+
+        if (categoryRequestDto.description() != null) {
+            existingCategoryEntity.setDescription(categoryRequestDto.description());
+        }
+
+        this.categoryRepository.save(existingCategoryEntity);
+    }
+
+    @Override
+    public void deleteCategory(String categoryId) {
+        // check if category even exists by such id
+        CategoryEntity existingCategoryEntity= this.categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", categoryId)));
+
+        this.categoryRepository.delete(existingCategoryEntity);
+    }
+}
