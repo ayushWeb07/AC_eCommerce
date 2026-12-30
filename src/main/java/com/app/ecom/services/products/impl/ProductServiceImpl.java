@@ -88,4 +88,18 @@ public class ProductServiceImpl implements IProductService {
 
         this.productRepository.delete(existingProductEntity);
     }
+
+    @Override
+    public List<ProductResponseDto> findProductsByCategoryId(String categoryId) {
+        // check if category even exists by such id
+        this.categoryRepository.findById(categoryId)
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", categoryId)));
+
+        List<ProductEntity> productEntities = this.productRepository.findAllByCategoryId(categoryId);
+
+        return productEntities
+                .stream()
+                .map(this.productMapper::toResponseDto)
+                .toList();
+    }
 }
