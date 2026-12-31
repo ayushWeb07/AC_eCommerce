@@ -5,7 +5,6 @@ import com.app.ecom.dtos.products.ProductResponseDto;
 import com.app.ecom.entities.CategoryEntity;
 import com.app.ecom.entities.ProductEntity;
 import com.app.ecom.exceptions.ResourceNotFoundException;
-import com.app.ecom.mappers.CategoryMapper;
 import com.app.ecom.mappers.ProductMapper;
 import com.app.ecom.repositories.CategoryRepository;
 import com.app.ecom.repositories.ProductRepository;
@@ -14,7 +13,6 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
