@@ -2,6 +2,7 @@ package com.app.ecom.services.products.impl;
 
 import com.app.ecom.dtos.products.ProductRequestDto;
 import com.app.ecom.dtos.products.ProductResponseDto;
+import com.app.ecom.dtos.products.UpdateProductRequestDto;
 import com.app.ecom.entities.CategoryEntity;
 import com.app.ecom.entities.ProductEntity;
 import com.app.ecom.exceptions.ResourceNotFoundException;
@@ -50,27 +51,27 @@ public class ProductServiceImpl implements IProductService {
     }
 
     @Override
-    public void updateProduct(String productId, ProductRequestDto productRequestDto) {
+    public void updateProduct(String productId, UpdateProductRequestDto updateProductRequestDto) {
         // check if product even exists by such id
         ProductEntity existingProductEntity= this.productRepository.findById(productId)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Product not found with id: %s", productId)));
 
-        if (productRequestDto.name() != null) {
-            existingProductEntity.setName(productRequestDto.name());
+        if (updateProductRequestDto.name() != null) {
+            existingProductEntity.setName(updateProductRequestDto.name());
         }
 
-        if (productRequestDto.description() != null) {
-            existingProductEntity.setDescription(productRequestDto.description());
+        if (updateProductRequestDto.description() != null) {
+            existingProductEntity.setDescription(updateProductRequestDto.description());
         }
 
-        if (productRequestDto.price() != null) {
-            existingProductEntity.setPrice(productRequestDto.price());
+        if (updateProductRequestDto.price() != null) {
+            existingProductEntity.setPrice(updateProductRequestDto.price());
         }
 
-        if (productRequestDto.categoryId() != null) {
+        if (updateProductRequestDto.categoryId() != null) {
             // check if category even exists by such id
-            CategoryEntity existingCategoryEntity= this.categoryRepository.findById(productRequestDto.categoryId())
-                    .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", productRequestDto.categoryId())));
+            CategoryEntity existingCategoryEntity= this.categoryRepository.findById(updateProductRequestDto.categoryId())
+                    .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", updateProductRequestDto.categoryId())));
 
             existingProductEntity.setCategory(existingCategoryEntity);
         }

@@ -3,6 +3,7 @@ package com.app.ecom.controllers;
 import com.app.ecom.dtos.ClientResponseDto;
 import com.app.ecom.dtos.products.ProductRequestDto;
 import com.app.ecom.dtos.products.ProductResponseDto;
+import com.app.ecom.dtos.products.UpdateProductRequestDto;
 import com.app.ecom.services.products.IProductService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -23,7 +24,7 @@ public class ProductController {
     private final IProductService productService;
 
     @GetMapping
-    public ResponseEntity<List<ProductResponseDto>> findAllProducts(@RequestParam(name = "categoryId", required = false) String categoryId) {
+    public ResponseEntity<List<ProductResponseDto>> findAllProducts(@RequestParam(name = "categoryId", required = false) @UUID(message = "Category id must be in valid format") String categoryId) {
         List<ProductResponseDto> products = categoryId == null ? this.productService.findAllProducts() : this.productService.findProductsByCategoryId(categoryId);
 
         return ResponseEntity
@@ -55,8 +56,8 @@ public class ProductController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ClientResponseDto> updateProduct(@PathVariable("id") @UUID(message = "id must be present in valid format") String id, @Valid @RequestBody ProductRequestDto productRequestDto) {
-        this.productService.updateProduct(id, productRequestDto);
+    public ResponseEntity<ClientResponseDto> updateProduct(@PathVariable("id") @UUID(message = "id must be present in valid format") String id, @Valid @RequestBody UpdateProductRequestDto updateProductRequestDto) {
+        this.productService.updateProduct(id, updateProductRequestDto);
 
         ClientResponseDto clientResponse= new ClientResponseDto(
                 HttpStatus.OK.toString(),
