@@ -26,7 +26,6 @@ public class ProductController {
     public ResponseEntity<List<ProductResponseDto>> findAllProducts(@RequestParam(name = "categoryId", required = false) String categoryId) {
         List<ProductResponseDto> products = categoryId == null ? this.productService.findAllProducts() : this.productService.findProductsByCategoryId(categoryId);
 
-        git
         return ResponseEntity
                 .status(HttpStatus.OK)
                 .body(products);

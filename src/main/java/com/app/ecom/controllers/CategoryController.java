@@ -3,6 +3,7 @@ package com.app.ecom.controllers;
 import com.app.ecom.dtos.ClientResponseDto;
 import com.app.ecom.dtos.categories.CategoryRequestDto;
 import com.app.ecom.dtos.categories.CategoryResponseDto;
+import com.app.ecom.dtos.categories.UpdateCategoryRequestDto;
 import com.app.ecom.services.categories.ICategoryService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -55,8 +56,8 @@ public class CategoryController {
     }
 
     @PatchMapping("/{id}")
-    public ResponseEntity<ClientResponseDto> updateCategory(@PathVariable("id") @UUID(message = "id must be present in valid format") String id, @Valid @RequestBody CategoryRequestDto categoryRequestDto) {
-        this.categoryService.updateCategory(id, categoryRequestDto);
+    public ResponseEntity<ClientResponseDto> updateCategory(@PathVariable("id") @UUID(message = "id must be present in valid format") String id, @Valid @RequestBody UpdateCategoryRequestDto updateCategoryRequestDto) {
+        this.categoryService.updateCategory(id, updateCategoryRequestDto);
 
         ClientResponseDto clientResponse= new ClientResponseDto(
                 HttpStatus.OK.toString(),

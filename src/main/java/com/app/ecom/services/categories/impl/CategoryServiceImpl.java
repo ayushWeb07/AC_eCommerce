@@ -2,6 +2,7 @@ package com.app.ecom.services.categories.impl;
 
 import com.app.ecom.dtos.categories.CategoryRequestDto;
 import com.app.ecom.dtos.categories.CategoryResponseDto;
+import com.app.ecom.dtos.categories.UpdateCategoryRequestDto;
 import com.app.ecom.entities.CategoryEntity;
 import com.app.ecom.exceptions.ResourceNotFoundException;
 import com.app.ecom.mappers.CategoryMapper;
@@ -43,17 +44,17 @@ public class CategoryServiceImpl implements ICategoryService {
     }
 
     @Override
-    public void updateCategory(String categoryId, CategoryRequestDto categoryRequestDto) {
+    public void updateCategory(String categoryId, UpdateCategoryRequestDto updateCategoryRequestDto) {
         // check if category even exists by such id
         CategoryEntity existingCategoryEntity= this.categoryRepository.findById(categoryId)
                 .orElseThrow(() -> new ResourceNotFoundException(String.format("Category not found with id: %s", categoryId)));
 
-        if (categoryRequestDto.name() != null) {
-            existingCategoryEntity.setName(categoryRequestDto.name());
+        if (updateCategoryRequestDto.name() != null) {
+            existingCategoryEntity.setName(updateCategoryRequestDto.name());
         }
 
-        if (categoryRequestDto.description() != null) {
-            existingCategoryEntity.setDescription(categoryRequestDto.description());
+        if (updateCategoryRequestDto.description() != null) {
+            existingCategoryEntity.setDescription(updateCategoryRequestDto.description());
         }
 
         this.categoryRepository.save(existingCategoryEntity);
