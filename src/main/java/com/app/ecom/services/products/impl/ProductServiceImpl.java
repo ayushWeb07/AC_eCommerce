@@ -1,11 +1,14 @@
 package com.app.ecom.services.products.impl;
 
+import com.app.ecom.dtos.categories.CategoryResponseDto;
 import com.app.ecom.dtos.products.ProductRequestDto;
 import com.app.ecom.dtos.products.ProductResponseDto;
+import com.app.ecom.dtos.products.ProductResponseWithCategoryDto;
 import com.app.ecom.dtos.products.UpdateProductRequestDto;
 import com.app.ecom.entities.CategoryEntity;
 import com.app.ecom.entities.ProductEntity;
 import com.app.ecom.exceptions.ResourceNotFoundException;
+import com.app.ecom.mappers.CategoryMapper;
 import com.app.ecom.mappers.ProductMapper;
 import com.app.ecom.repositories.CategoryRepository;
 import com.app.ecom.repositories.ProductRepository;
@@ -21,6 +24,7 @@ public class ProductServiceImpl implements IProductService {
     private final ProductRepository productRepository;
     private final CategoryRepository categoryRepository;
     private final ProductMapper productMapper;
+    private final CategoryMapper categoryMapper;
 
     @Override
     public List<ProductResponseDto> findAllProducts() {
@@ -100,5 +104,16 @@ public class ProductServiceImpl implements IProductService {
                 .stream()
                 .map(this.productMapper::toResponseDto)
                 .toList();
+    }
+
+    @Override
+    public ProductResponseWithCategoryDto findProductByIdWithCategory(String productId) {
+        ProductEntity productEntity= this.productRepository.findByIdWithCategory(productId)
+                .orElseThrow(() -> new ResourceNotFoundException(String.format("Product not found with id: %s", productId)));
+
+        // fetch the category entity and transform to response dto
+        CategoryResponseDto categoryResponse= this.categoryMapper.toResponseDto(productEntity.getCategory());
+
+        return this.productMapper.toResponseWithCategoryDto(productEntity, categoryResponse);
     }
 }

@@ -3,6 +3,7 @@ package com.app.ecom.controllers;
 import com.app.ecom.dtos.ClientResponseDto;
 import com.app.ecom.dtos.categories.CategoryRequestDto;
 import com.app.ecom.dtos.categories.CategoryResponseDto;
+import com.app.ecom.dtos.categories.CategoryResponseWithProductsDto;
 import com.app.ecom.dtos.categories.UpdateCategoryRequestDto;
 import com.app.ecom.services.categories.ICategoryService;
 import jakarta.validation.Valid;
@@ -35,6 +36,15 @@ public class CategoryController {
     @GetMapping("/{id}")
     public ResponseEntity<CategoryResponseDto> findCategoryById(@PathVariable("id") @UUID(message = "id must be present in valid format") String id) {
         CategoryResponseDto categoryResponse= this.categoryService.findCategoryById(id);
+
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body(categoryResponse);
+    }
+
+    @GetMapping("/{id}/details")
+    public ResponseEntity<CategoryResponseWithProductsDto> findCategoryByIdWithProducts(@PathVariable("id") @UUID(message = "id must be present in valid format") String id) {
+        CategoryResponseWithProductsDto categoryResponse= this.categoryService.findCategoryByIdWithProducts(id);
 
         return ResponseEntity
                 .status(HttpStatus.OK)
