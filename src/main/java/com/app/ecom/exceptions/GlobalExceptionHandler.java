@@ -80,6 +80,21 @@ public class GlobalExceptionHandler {
                 .body(errorResponseDto);
     }
 
+    @ExceptionHandler(BadRequestException.class)
+    public ResponseEntity<ErrorResponseDto> handleBadRequestException(BadRequestException exception, WebRequest webRequest) {
+        ErrorResponseDto errorResponseDto= new ErrorResponseDto(
+                HttpStatus.BAD_REQUEST.toString(),
+                exception.getMessage(),
+                webRequest.getDescription(false),
+                LocalDateTime.now()
+        );
+
+        return ResponseEntity
+                .status(HttpStatus.BAD_REQUEST)
+                .body(errorResponseDto);
+    }
+
+
     @ExceptionHandler(Exception.class)
     public ResponseEntity<ErrorResponseDto> handleAllOtherExceptions(Exception exception, WebRequest webRequest) {
         ErrorResponseDto errorResponseDto= new ErrorResponseDto(
