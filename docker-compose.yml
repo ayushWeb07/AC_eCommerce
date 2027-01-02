@@ -1,0 +1,45 @@
+services:
+  ecommerce_db:
+    image: mysql
+    restart: unless-stopped
+    container_name: ecommerce-db
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-ecommercedb}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-root}
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    volumes:
+      - ecommerce_data:/var/lib/mysql
+    networks:
+      - ac-ecommerce
+
+  ecommerce_app:
+    image: ayushbommana07/ecom:${IMAGE_TAG:-v1}
+    restart: unless-stopped
+    container_name: ecommerce-app
+    ports:
+      - "8080:8080"
+    environment:
+      DB_USER: ${DB_USER:-root}
+      DB_PASS: ${DB_PASS:-root}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_HOST: ${DB_HOST:-ecommerce_db}
+      DB_NAME: ${DB_NAME:-ecommercedb}
+    networks:
+      - ac-ecommerce
+    depends_on:
+      ecommerce_db:
+        condition: service_healthy
+
+networks:
+  ac-ecommerce:
+    driver: bridge
+
+volumes:
+  ecommerce_data:
